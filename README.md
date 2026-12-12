@@ -33,531 +33,554 @@ Publish the website in the given URL.
 Figma
 
 ## CODE:
+Android compct-1:
 
-<!DOCTYPE html>
-<html lang="en">
+index.html:
+
+    <!DOCTYPE html>
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Esports Registration - Saveetha</title>
-
-<style>
-
-/* GENERAL */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: #111111;
-    font-family: Arial, sans-serif;
-    color: white;
-}
-
-/* BROWSER ADDRESS BAR */
-.browser {
-    width: 100%;
-    height: 65px;
-    background: #242424;
-    display: flex;
-    align-items: center;
-    padding: 8px 20px;
-    gap: 15px;
-    border-bottom: 2px solid #444;
-}
-
-.figma-logo {
-    display: flex;
-    flex-direction: column;
-    width: 24px;
-    height: 45px;
-}
-
-.figma-logo span {
-    width: 12px;
-    height: 12px;
-}
-
-.red {
-    background: #f24e1e;
-    border-radius: 8px 0 0 8px;
-}
-
-.orange {
-    background: #ff7262;
-    border-radius: 0 8px 8px 0;
-    margin-left: 12px;
-    margin-top: -12px;
-}
-
-.purple {
-    background: #a259ff;
-    border-radius: 8px 0 0 8px;
-}
-
-.blue {
-    background: #1abcfe;
-    border-radius: 50%;
-    margin-left: 12px;
-    margin-top: -12px;
-}
-
-.green {
-    background: #0acf83;
-    border-radius: 8px 0 8px 8px;
-}
-
-.address {
-    flex: 1;
-    height: 43px;
-    background: #171717;
-    border: 1px solid #555;
-    border-radius: 25px;
-    padding: 11px 20px;
-    color: #eeeeee;
-    font-size: 16px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-/* MAIN CONTAINER */
-.container {
-    display: flex;
-    justify-content: space-evenly;
-    align-items: flex-start;
-    gap: 30px;
-    padding: 45px 25px;
-    flex-wrap: wrap;
-}
-
-/* MOBILE SCREEN */
-.screen {
-    width: 390px;
-}
-
-.screen h3 {
-    font-size: 17px;
-    font-weight: normal;
-    color: #cccccc;
-    margin-bottom: 12px;
-}
-
-.mobile {
-    width: 100%;
-    min-height: 745px;
-    background: white;
-    color: black;
-    padding: 30px 18px;
-    text-align: center;
-}
-
-/* COLLEGE LOGO TEXT */
-.college {
-    color: #087a9e;
-    font-size: 25px;
-    font-weight: bold;
-    line-height: 1.1;
-    margin: 20px 0 65px;
-}
-
-.college small {
-    display: block;
-    color: #c48b3b;
-    font-size: 11px;
-    font-weight: normal;
-}
-
-/* GAMING LOGO */
-.logo {
-    width: 145px;
-    height: 145px;
-    border: 5px solid black;
-    border-radius: 50%;
-    margin: 35px auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: black;
-    font-size: 17px;
-    font-weight: bold;
-}
-
-.logo .controller {
-    font-size: 53px;
-}
-
-/* SCREEN HEADINGS */
-h2 {
-    font-size: 27px;
-    font-weight: normal;
-    margin: 20px 0;
-}
-
-/* LOGIN AND REGISTER */
-.main-btn {
-    width: 200px;
-    height: 58px;
-    border: none;
-    margin: 7px;
-    font-size: 23px;
-    cursor: pointer;
-    color: black;
-}
-
-.login {
-    background: #e32626;
-}
-
-.register {
-    background: #5942d5;
-}
-
-/* GAME LIST */
-.game {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin: 18px 0;
-}
-
-.dot {
-    width: 25px;
-    height: 25px;
-    background: black;
-    border-radius: 50%;
-    flex-shrink: 0;
-}
-
-.game button {
-    flex: 1;
-    height: 52px;
-    border: none;
-    font-size: 22px;
-    cursor: pointer;
-}
-
-.freefire {
-    background: #55a6c2;
-}
-
-.pubg {
-    background: #f13eae;
-}
-
-.mlbb {
-    background: #91c85c;
-}
-
-.coc {
-    background: #aa9be5;
-}
-
-/* SELECTED GAME */
-.game input {
-    width: 20px;
-    height: 20px;
-    accent-color: #111;
-}
-
-/* REGISTRATION */
-.registration {
-    color: #d52c82;
-    font-size: 27px;
-    margin: 20px 0 30px;
-}
-
-.form-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin: 22px 0;
-}
-
-.form-row label {
-    font-size: 19px;
-    color: #164e54;
-    white-space: nowrap;
-}
-
-.form-row input {
-    width: 48%;
-    height: 40px;
-    border: none;
-    background: #dddddd;
-    padding: 8px;
-    outline: none;
-}
-
-.submit-btn {
-    width: 100%;
-    padding: 13px;
-    background: #5942d5;
-    color: white;
-    font-size: 19px;
-    border: none;
-    margin-top: 15px;
-    cursor: pointer;
-}
-
-/* RESPONSIVE DESIGN */
-@media(max-width: 900px) {
-
-    .container {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .screen {
-        width: min(390px, 95%);
-    }
-
-}
-
-@media(max-width: 450px) {
-
-    .address {
-        font-size: 11px;
-    }
-
-    .mobile {
-        min-height: 700px;
-    }
-
-}
-
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="globals.css">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-<!-- BROWSER ADDRESS BAR -->
-
-<div class="browser">
-
-    <div class="figma-logo">
-        <span class="red"></span>
-        <span class="orange"></span>
-        <span class="purple"></span>
-        <span class="blue"></span>
-        <span class="green"></span>
-    </div>
-
-    <div class="address">
-        https://www.figma.com/design/rRlmwCG8Tfv0ofZXpz9pFP/Untitled?node-id=1-5&m=draw
-    </div>
-
-</div>
-
-
-<!-- MAIN CONTENT -->
-
-<div class="container">
-
-
-<!-- SCREEN 1 : ESPORTS EVENTS -->
-
-<div class="screen">
-
-    <h3>Android Compact - 1</h3>
-
-    <div class="mobile">
-
-        <div class="college">
-            SAVEETHA
-            <br>
-            ENGINEERING COLLEGE
-            <small>Affiliated to Anna University Approved by AICTE</small>
-        </div>
-
-        <h2>ESPORTS EVENTS</h2>
-
-        <div class="logo">
-            GAMING
-            <div class="controller">🎮</div>
-            ZONE
-        </div>
-
-        <br><br><br>
-
-        <button class="main-btn login"
-        onclick="alert('Login Selected')">
-            LOGIN
-        </button>
-
-        <button class="main-btn register"
-        onclick="showRegistration()">
-            REGISTER
-        </button>
-
-    </div>
-
-</div>
-
-
-<!-- SCREEN 2 : ESPORTS NAMES -->
-
-<div class="screen">
-
-    <h3>Android Compact - 2</h3>
-
-    <div class="mobile">
-
-        <div class="college">
-            SAVEETHA
-            <br>
-            ENGINEERING COLLEGE
-            <small>Affiliated to Anna University Approved by AICTE</small>
-        </div>
-
-        <h2>ESPORTS NAMES</h2>
-
-        <div class="logo">
-            GAMING
-            <div class="controller">🎮</div>
-            ZONE
-        </div>
-
-        <div class="game">
-            <input type="radio" name="game">
-            <button class="freefire">FREE FIRE</button>
-        </div>
-
-        <div class="game">
-            <input type="radio" name="game">
-            <button class="pubg">PUBG</button>
-        </div>
-
-        <div class="game">
-            <input type="radio" name="game">
-            <button class="mlbb">MLBB</button>
-        </div>
-
-        <div class="game">
-            <input type="radio" name="game">
-            <button class="coc">COC</button>
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- SCREEN 3 : REGISTRATION FORM -->
-
-<div class="screen">
-
-    <h3>Android Compact - 3</h3>
-
-    <div class="mobile">
-
-        <div class="college">
-            SAVEETHA
-            <br>
-            ENGINEERING COLLEGE
-            <small>Affiliated to Anna University Approved by AICTE</small>
-        </div>
-
-        <div class="logo">
-            GAMING
-            <div class="controller">🎮</div>
-            ZONE
-        </div>
-
-        <div class="registration">
-            REGISTRATION
-        </div>
-
-        <form id="registrationForm">
-
-            <div class="form-row">
-                <label>First Name:</label>
-                <input type="text"
-                placeholder=""
-                required>
-            </div>
-
-            <div class="form-row">
-                <label>Last Name:</label>
-                <input type="text"
-                placeholder=""
-                required>
-            </div>
-
-            <div class="form-row">
-                <label>Register No:</label>
-                <input type="text"
-                placeholder=""
-                required>
-            </div>
-
-            <div class="form-row">
-                <label>Email Id:</label>
-                <input type="email"
-                placeholder=""
-                required>
-            </div>
-
-            <div class="form-row">
-                <label>Game Id:</label>
-                <input type="text"
-                placeholder=""
-                required>
-            </div>
-
-            <div class="form-row">
-                <label>Phone No:</label>
-                <input type="tel"
-                placeholder=""
-                required>
-            </div>
-
-            <button type="submit" class="submit-btn">
-                SUBMIT
-            </button>
-
-        </form>
-
-    </div>
-
-</div>
-
-
-</div>
-
-
-<!-- JAVASCRIPT -->
-
-<script>
-
-function showRegistration() {
-
-    document.getElementById("registrationForm")
-    .scrollIntoView({behavior: "smooth"});
-
-}
-
-document.getElementById("registrationForm")
-.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    alert("Registration Successful!");
-
-});
-
-</script>
-
+<div class="android-compact" ><img class="element-sec" src="img/413ee64db0-sec-chennai-1.png" />
+<div class="text-wrapper" >ESPORTS EVENTS</div>
+<img class="vintage-badge-hand" src="img/vintage-badge-hand-holding-joystick-vector-illustration-round-label-with-gamepad-74855-11224-1.png" />
+<div class="rectangle" ></div>
+<div class="div" ></div>
+<div class="text-wrapper-2" >REGISTER</div>
+<div class="text-wrapper-3" >LOGIN</div></div>
 </body>
 </html>
 
+global.css:
+
+@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+* {
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0px;
+  min-height: 100%;
+}
+/* a blue color as a generic focus style */
+button:focus-visible {
+  outline: 2px solid #4a90e2 !important;
+  outline: -webkit-focus-ring-color auto 5px !important;
+}
+a {
+  text-decoration: none;
+}
+/* @FONTWARNING[{"type": "restricted", "family": "Inter-Regular", "weight": "400", "style": "normal", "allowsCrossOrigin": false}] */
+
+@font-face {
+  font-family: "Inter-Regular";
+  src: local("Inter-Regular");
+}
+
+style.css:
+
+.android-compact {
+  background-color: #ffffff;
+  width: 100%;
+  min-width: 414px;
+  min-height: 921px;
+  position: relative;
+}
+
+.android-compact .element-sec {
+  position: absolute;
+  top: 0;
+  left: 33px;
+  width: 300px;
+  height: 289px;
+  aspect-ratio: 1.02;
+  object-fit: cover;
+}
+
+.android-compact .text-wrapper {
+  position: absolute;
+  top: 255px;
+  left: 82px;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #000000;
+  font-size: 30px;
+  letter-spacing: 0;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.android-compact .vintage-badge-hand {
+  position: absolute;
+  top: 338px;
+  left: 114px;
+  width: 200px;
+  height: 200px;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.android-compact .rectangle {
+  position: absolute;
+  top: 675px;
+  left: 114px;
+  width: 189px;
+  height: 70px;
+  background-color: #d32828;
+}
+
+.android-compact .div {
+  position: absolute;
+  top: 758px;
+  left: 100px;
+  width: 223px;
+  height: 62px;
+  background-color: #544ac4;
+}
+
+.android-compact .text-wrapper-2 {
+  position: absolute;
+  top: 774px;
+  left: 146px;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #000000;
+  font-size: 30px;
+  letter-spacing: 0;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.android-compact .text-wrapper-3 {
+  position: absolute;
+  top: 690px;
+  left: 156px;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #000000;
+  font-size: 30px;
+  letter-spacing: 0;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+Android - compact-2:
+
+index.html:
+
+
+    <!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="globals.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="android-compact" ><div class="text-wrapper" >.</div>
+<div class="div" >.</div>
+<div class="text-wrapper-2" >.</div>
+<div class="text-wrapper-3" >.</div>
+<div class="rectangle" ></div>
+<div class="text-wrapper-4" >FREE FIRE</div>
+<div class="text-wrapper-5" >ESPORTS NAMES</div>
+<div class="rectangle-2" ></div>
+<div class="rectangle-3" ></div>
+<div class="rectangle-4" ></div>
+<div class="text-wrapper-6" >PUBG</div>
+<div class="text-wrapper-7" >MLBB</div>
+<div class="text-wrapper-8" >COC</div>
+<img class="element-sec" src="img/413ee64db0-sec-chennai-1.png" />
+<img class="vintage-badge-hand" src="img/vintage-badge-hand-holding-joystick-vector-illustration-round-label-with-gamepad-74855-11224-3.png" /></div>
+</body>
+</html>
+
+global.css:
+
+@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+* {
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0px;
+  min-height: 100%;
+}
+/* a blue color as a generic focus style */
+button:focus-visible {
+  outline: 2px solid #4a90e2 !important;
+  outline: -webkit-focus-ring-color auto 5px !important;
+}
+a {
+  text-decoration: none;
+}
+/* @FONTWARNING[{"type": "restricted", "family": "Inter-Regular", "weight": "400", "style": "normal", "allowsCrossOrigin": false}] */
+
+@font-face {
+  font-family: "Inter-Regular";
+  src: local("Inter-Regular");
+}
+
+style.css:
+
+.android-compact {
+  background-color: #ffffff;
+  width: 100%;
+  min-width: 412px;
+  min-height: 917px;
+  position: relative;
+}
+
+.android-compact .text-wrapper {
+  top: 351px;
+  position: absolute;
+  left: 0;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #000000;
+  font-size: 300px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.android-compact .div {
+  top: 254px;
+  position: absolute;
+  left: 0;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #000000;
+  font-size: 300px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.android-compact .text-wrapper-2 {
+  top: 436px;
+  position: absolute;
+  left: 0;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #000000;
+  font-size: 300px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.android-compact .text-wrapper-3 {
+  top: 533px;
+  position: absolute;
+  left: 0;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #000000;
+  font-size: 300px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.android-compact .rectangle {
+  top: 498px;
+  height: 66px;
+  background-color: #5192b1;
+  position: absolute;
+  left: 108px;
+  width: 243px;
+}
+
+.android-compact .text-wrapper-4 {
+  position: absolute;
+  top: 509px;
+  left: 158px;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #000000;
+  font-size: 30px;
+  letter-spacing: 0;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.android-compact .text-wrapper-5 {
+  position: absolute;
+  top: 194px;
+  left: 63px;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #000000;
+  font-size: 30px;
+  letter-spacing: 0;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.android-compact .rectangle-2 {
+  top: 606px;
+  height: 60px;
+  background-color: #fc4ab4;
+  position: absolute;
+  left: 108px;
+  width: 243px;
+}
+
+.android-compact .rectangle-3 {
+  top: 700px;
+  height: 56px;
+  background-color: #95c95d;
+  position: absolute;
+  left: 108px;
+  width: 243px;
+}
+
+.android-compact .rectangle-4 {
+  top: 799px;
+  height: 49px;
+  background-color: #ab9deb;
+  position: absolute;
+  left: 108px;
+  width: 243px;
+}
+
+.android-compact .text-wrapper-6 {
+  position: absolute;
+  top: 618px;
+  left: 183px;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #000000;
+  font-size: 30px;
+  letter-spacing: 0;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.android-compact .text-wrapper-7 {
+  position: absolute;
+  top: 710px;
+  left: 188px;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #000000;
+  font-size: 30px;
+  letter-spacing: 0;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.android-compact .text-wrapper-8 {
+  position: absolute;
+  top: 812px;
+  left: 191px;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #000000;
+  font-size: 30px;
+  letter-spacing: 0;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.android-compact .element-sec {
+  position: absolute;
+  top: 0;
+  left: 63px;
+  width: 300px;
+  height: 201px;
+  aspect-ratio: 1.02;
+  object-fit: cover;
+}
+
+.android-compact .vintage-badge-hand {
+  position: absolute;
+  top: 264px;
+  left: 115px;
+  width: 200px;
+  height: 200px;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+Android compact-3:
+
+index.html:
+
+    <!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="globals.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="android-compact" ><img class="element-sec" src="img/413ee64db0-sec-chennai-2.png" />
+<img class="vintage-badge-hand" src="img/vintage-badge-hand-holding-joystick-vector-illustration-round-label-with-gamepad-74855-11224-2.png" />
+<div class="text-wrapper" >REGISTRATION</div>
+<p class="first-name-last-name" >First Name:<br/><br/>Last Name:<br/><br/>Register No:<br/><br/>Email Id:<br/><br/>Game Id:<br/><br/>Phone No:</p>
+<div class="rectangle" ></div>
+<div class="div" ></div>
+<div class="rectangle-2" ></div>
+<div class="rectangle-3" ></div>
+<div class="rectangle-4" ></div>
+<div class="rectangle-5" ></div></div>
+</body>
+</html>
+
+global.css:
+
+@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+
+* {
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0px;
+  min-height: 100%;
+}
+
+/* a blue color as a generic focus style */
+button:focus-visible {
+  outline: 2px solid #4a90e2 !important;
+  outline: -webkit-focus-ring-color auto 5px !important;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* @FONTWARNING[{"type": "restricted", "family": "Inter-Regular", "weight": "400", "style": "normal", "allowsCrossOrigin": false}] */
+@font-face {
+  font-family: "Inter-Regular";
+  src: local("Inter-Regular");
+}
+
+/* @FONTWARNING[{"type": "restricted", "family": "Intel One Mono-Regular", "weight": "400", "style": "normal", "allowsCrossOrigin": false}] */
+@font-face {
+  font-family: "Intel One Mono-Regular";
+  src: local("Intel One Mono-Regular");
+}
+
+style.css:
+
+.android-compact {
+  background-color: #ffffff;
+  width: 100%;
+  min-width: 419px;
+  min-height: 925px;
+  position: relative;
+}
+
+.android-compact .element-sec {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  width: 360px;
+  height: 268px;
+  aspect-ratio: 1.02;
+  object-fit: cover;
+}
+
+.android-compact .vintage-badge-hand {
+  position: absolute;
+  top: 133px;
+  left: 110px;
+  width: 200px;
+  height: 200px;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.android-compact .text-wrapper {
+  position: absolute;
+  top: 347px;
+  left: 102px;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #cf0e68;
+  font-size: 30px;
+  letter-spacing: 0;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.android-compact .first-name-last-name {
+  position: absolute;
+  top: 436px;
+  left: 24px;
+  font-family: "Intel One Mono-Regular", Helvetica;
+  font-weight: 400;
+  color: #114143;
+  font-size: 31px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.android-compact .rectangle {
+  top: 436px;
+  left: 210px;
+  width: 186px;
+  height: 44px;
+  position: absolute;
+  background-color: #d9d9d9;
+}
+
+.android-compact .div {
+  top: 510px;
+  left: 210px;
+  width: 186px;
+  height: 45px;
+  position: absolute;
+  background-color: #d9d9d9;
+}
+
+.android-compact .rectangle-2 {
+  top: 590px;
+  left: 210px;
+  width: 198px;
+  height: 38px;
+  position: absolute;
+  background-color: #d9d9d9;
+}
+
+.android-compact .rectangle-3 {
+  top: 660px;
+  left: 173px;
+  width: 235px;
+  height: 58px;
+  position: absolute;
+  background-color: #d9d9d9;
+}
+
+.android-compact .rectangle-4 {
+  top: 743px;
+  left: 182px;
+  width: 226px;
+  height: 55px;
+  position: absolute;
+  background-color: #d9d9d9;
+}
+
+.android-compact .rectangle-5 {
+  top: 820px;
+  left: 188px;
+  width: 208px;
+  height: 34px;
+  position: absolute;
+  background-color: #d9d9d9;
+}
 ## OUTPUT:
-<img width="1038" height="675" alt="image" src="https://github.com/user-attachments/assets/81264e81-69ad-4971-8d06-3dac227f9400" />
+<img width="1038" height="675" alt="Screenshot 2026-12-12 211902" src="https://github.com/user-attachments/assets/8d2d53d2-7e69-4bee-a981-5997b79ffbcc" />
 
 
 ## RESULT:
